@@ -696,10 +696,167 @@ img {
   padding-bottom: var(--sp-section);
 }
 
+/* ---- Featured: four large tiles, 7/5 then 5/7 ---- */
+.pfeat {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-7) var(--sp-5);
+  margin-top: var(--sp-head);
+}
+.pf {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+.pf:nth-child(4n + 1),
+.pf:nth-child(4n) {
+  grid-column: span 7;
+}
+.pf:nth-child(4n + 2),
+.pf:nth-child(4n + 3) {
+  grid-column: span 5;
+}
+.pf:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.pf-shot {
+  display: block;
+  height: clamp(220px, 25vw, 340px);
+  margin-bottom: var(--sp-3);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+.pf-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.8s var(--spring);
+}
+.pf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-4);
+}
+.pf-name {
+  margin: 0;
+  font-family: var(--dots);
+  font-weight: 900;
+  font-size: var(--fs-d4);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text-bright);
+  transition: color 0.25s ease;
+}
+.pf-cat {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
+  color: var(--text-3);
+}
+.pf-desc {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-2);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.pfeat .pf.is-dim {
+  opacity: 0.25; /* beats .reveal.in */
+  transition-delay: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf:hover .pf-name {
+    color: var(--accent);
+  }
+  .pf:hover .pf-shot img {
+    transform: scale(1.03);
+  }
+}
+
+/* ---- Archive heading + filters ---- */
+.parch-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-9);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--line-strong);
+}
+.parch-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  color: var(--text-bright);
+}
+.parch-note {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-3);
+}
+.pfilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+.pfilter {
+  min-height: 36px;
+  padding: var(--sp-1) var(--sp-4);
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.pfilter span {
+  margin-left: 2px;
+  font-family: var(--dots);
+  font-weight: 900;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.pfilter:hover {
+  color: var(--text-bright);
+  border-color: rgba(233, 231, 226, 0.3);
+}
+.pfilter[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--text-bright);
+}
+.pfilter[aria-pressed="true"] span {
+  color: var(--accent);
+}
+.pfilter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .pindex {
   list-style: none;
-  margin-top: var(--sp-head);
+  margin-top: var(--sp-5);
   border-top: 1px solid var(--line-strong);
+}
+.pi[hidden],
+.pindex:not(.is-filtered) .pi[data-featured] {
+  display: none;
 }
 .pi {
   border-bottom: 1px solid var(--line-strong);
@@ -711,7 +868,8 @@ img {
 
 .pi-head {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 230px 250px 28px;
+  grid-template-columns: minmax(0, 1fr) 230px 250px 48px 28px;
+  grid-template-areas: "name cat tags year icon";
   align-items: baseline;
   gap: var(--sp-5);
   width: 100%;
@@ -732,7 +890,9 @@ img {
   outline-offset: 4px;
 }
 
-.pi-num {
+.pi-year {
+  grid-area: year;
+  justify-self: end;
   font-family: var(--dots);
   font-size: var(--fs-small);
   font-weight: 900;
@@ -741,9 +901,10 @@ img {
   font-variant-numeric: tabular-nums;
 }
 .pi-name {
+  grid-area: name;
   font-family: var(--dots);
   font-weight: 900;
-  font-size: var(--fs-d4);
+  font-size: var(--fs-title);
   line-height: 1.05;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -751,12 +912,14 @@ img {
   transition: color 0.25s ease, opacity 0.25s ease, transform 0.5s var(--spring);
 }
 .pi-cat {
+  grid-area: cat;
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: var(--track-caps);
   color: var(--text-3);
 }
 .pi-tags {
+  grid-area: tags;
   font-size: var(--fs-small);
   color: var(--text-3);
 }
@@ -766,6 +929,7 @@ img {
 
 /* Plus that turns into a cross when the row is open */
 .pi-icon {
+  grid-area: icon;
   position: relative;
   justify-self: end;
   width: 14px;
@@ -821,9 +985,7 @@ img {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: var(--sp-7);
   align-items: center;
-  /* Left inset = number column (56px) + row gap, so content lines up
-     under the project name. */
-  padding: var(--sp-1) 0 var(--sp-7) calc(56px + var(--sp-5));
+  padding: var(--sp-1) 0 var(--sp-7);
   opacity: 0;
   transform: translateY(-8px);
   transition: opacity 0.3s ease, transform 0.5s var(--spring);
@@ -932,6 +1094,8 @@ img {
     display: none; /* the thumbnail takes its column */
   }
   .pi-thumb {
+    grid-area: tags;
+    justify-self: end;
     display: block;
     width: 56px;
     height: 40px;
@@ -1096,22 +1260,31 @@ img {
     order: -1;
   }
 
-  /* Index rows: number + name on one line, category below, icon right */
+  /* Featured tiles stack full width at 16:10 */
+  .pf,
+  .pf:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+  .pf-shot {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .parch-head {
+    margin-top: var(--sp-8);
+  }
+
+  /* Index rows: name + year on one line, category below, thumb + icon right */
   .pi-head {
-    grid-template-columns: 34px minmax(0, 1fr) auto 18px;
+    grid-template-columns: minmax(0, 1fr) auto auto 18px;
     grid-template-areas:
-      "num name thumb icon"
-      ".   cat  thumb icon";
+      "name year thumb icon"
+      "cat  cat  thumb icon";
     column-gap: var(--sp-4);
     row-gap: var(--sp-1);
     padding: var(--sp-4) 0;
   }
-  .pi-num { grid-area: num; }
-  .pi-name { grid-area: name; }
-  .pi-cat { grid-area: cat; }
   .pi-tags { display: none; }
   .pi-thumb { grid-area: thumb; }
-  .pi-icon { grid-area: icon; }
   .pi-content {
     grid-template-columns: 1fr;
     gap: var(--sp-5);
@@ -1198,6 +1371,9 @@ img {
     transform: none;
     transition: opacity 0.2s ease;
   }
+  .pf,
+  .pf-shot img,
+  .pf-name,
   .pi-body,
   .pi-content,
   .pi-name,

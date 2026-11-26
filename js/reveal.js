@@ -37,6 +37,11 @@
     mark(el, "", i * 0.08);
   });
 
+  // Featured project tiles rise in pairs.
+  qa(".pf").forEach(function (el, i) {
+    mark(el, "", (i % 2) * 0.08);
+  });
+
   // Projects index rows cascade like the experience rows (short stagger,
   // capped so long lists don't wait).
   qa(".pi").forEach(function (el, i) {

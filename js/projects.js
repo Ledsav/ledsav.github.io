@@ -34,6 +34,60 @@
     });
   });
 
+  /* ---- Filters ---------------------------------------------------------
+     "All" shows the archive (featured rows hidden by CSS). Any other group
+     searches all projects, featured included, and fades featured tiles that
+     don't match. The buttons stay hidden without JS. */
+  var filters = document.getElementById("pfilters");
+  var tiles = Array.prototype.slice.call(document.querySelectorAll("#pfeat .pf"));
+  var title = document.getElementById("parchTitle");
+  var note = document.getElementById("parchNote");
+
+  function groupsOf(el) {
+    return (el.getAttribute("data-groups") || "").split(" ");
+  }
+
+  if (filters && title && note) {
+    var buttons = Array.prototype.slice.call(filters.querySelectorAll(".pfilter"));
+    var noteAll = note.textContent;
+
+    buttons.forEach(function (b) {
+      var g = b.getAttribute("data-group");
+      var n = g === "all" ? rows.length : rows.filter(function (r) {
+        return groupsOf(r).indexOf(g) !== -1;
+      }).length;
+      b.querySelector("span").textContent = n;
+    });
+
+    filters.addEventListener("click", function (e) {
+      var b = e.target.closest(".pfilter");
+      if (!b) return;
+      var g = b.getAttribute("data-group");
+      var all = g === "all";
+      buttons.forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      list.classList.toggle("is-filtered", !all);
+      var shown = 0;
+      rows.forEach(function (r) {
+        var match = all || groupsOf(r).indexOf(g) !== -1;
+        r.hidden = !match;
+        if (!match && r.classList.contains("is-open")) setOpen(r, false);
+        if (match) shown++;
+      });
+      tiles.forEach(function (t) {
+        t.classList.toggle("is-dim", !all && groupsOf(t).indexOf(g) === -1);
+      });
+      title.textContent = all ? "Archive" : b.firstChild.textContent.trim();
+      note.textContent = all
+        ? noteAll
+        : shown + " of " + rows.length + " projects, featured ones included";
+      hideFloat();
+    });
+
+    filters.hidden = false;
+  }
+
   /* ---- Floating preview, precise pointers only ------------------------ */
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
@@ -59,7 +113,8 @@
   }
 
   function hideFloat() {
-    float.classList.remove("is-on");
+    // float is unset on touch devices, where the preview never initialises.
+    if (float) float.classList.remove("is-on");
   }
 
   list.addEventListener("pointermove", function (e) {

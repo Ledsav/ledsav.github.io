@@ -1,0 +1,35 @@
+{
+  "site": "https://www.albertovaldesrey.com",
+  "ctas": [
+    {
+      "keyword": "DESIGN",
+      "slug": "design",
+      "title": "Claude as a graphic designer",
+      "thing": "the repo",
+      "url": "https://github.com/Ledsav/graphic-design",
+      "youtube": [
+        "OVFT5zQ8-n4"
+      ]
+    },
+    {
+      "keyword": "JJK",
+      "slug": "jjk",
+      "title": "Cursed Hands",
+      "thing": "the game",
+      "url": "https://www.albertovaldesrey.com/track-lab/experiences/cursed-hands/",
+      "youtube": [
+        "zo7wAWFxY58"
+      ]
+    },
+    {
+      "keyword": "ANIME",
+      "slug": "anime",
+      "title": "How Claude made an anime opening",
+      "thing": "how I made it",
+      "url": "https://github.com/Ledsav/video-editing",
+      "youtube": [
+        "FFD42VJB-WY"
+      ]
+    }
+  ]
+}
